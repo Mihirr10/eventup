@@ -1,5 +1,6 @@
 import 'package:eventup/screens/AuthScreen/getstaredscreen.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -40,10 +41,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     await prefs.setBool('hasOnboarded', true);
 
     if (!mounted) return;
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(builder: (_) => const GetStartedScreen()),
-    );
+
+    Get.off(GetStartedScreen());
   }
 
   void _goToNextPage() {

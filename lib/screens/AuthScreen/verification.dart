@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'package:eventup/repository/apiservices.dart';
+import 'package:eventup/screens/AuthScreen/login.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
@@ -33,10 +34,14 @@ class _VerificationState extends State<Verification> {
 
   Future<void> sendDataForVerification() async {
     if (verificationCodeController.text.isEmpty) {
-      Get.snackbar(
-        "Error",
-        "Please enter the 6-digit code",
-        snackPosition: SnackPosition.BOTTOM,
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Enter 6 digit code',
+            style: TextStyle(color: Colors.white),
+          ),
+          backgroundColor: Colors.red,
+        ),
       );
       return;
     }
@@ -67,20 +72,29 @@ class _VerificationState extends State<Verification> {
       }
 
       if ((response.statusCode == 200 || response.statusCode == 201) &&
-          (data['status'] == 'success')) {
+          (data['status'] == true)) {
         // Get.snackbar(
         //   "Verification Successful",
         //   "Welcome ${widget.email}",
         //   snackPosition: SnackPosition.BOTTOM,
         // );
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Verification Successful Welcome !!')),
+        );
         await Future.delayed(const Duration(seconds: 1));
-        Navigator.pushReplacementNamed(context, '/login');
+        // Navigator.pushReplacementNamed(context, '/login');
+        // Get.offNamed('/login');
+        Get.off(Login());
       } else {
         // Get.snackbar(
         //   "Verification Failed",
         //   data["message"] ?? "Invalid code",
         //   snackPosition: SnackPosition.BOTTOM,
         // );
+
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(data['message'])));
       }
     } catch (e) {
       Get.snackbar("Error", "$e", snackPosition: SnackPosition.BOTTOM);

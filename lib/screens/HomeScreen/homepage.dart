@@ -2,6 +2,8 @@ import 'package:eventup/screens/HomeScreen/eventcontroller.dart';
 import 'package:eventup/model/event.dart';
 import 'package:eventup/screens/HomeScreen/alldetails.dart';
 import 'package:eventup/screens/EventDetailsScreen/eventdetailsscreen.dart';
+import 'package:eventup/screens/HomeScreen/filterscreen.dart';
+import 'package:eventup/screens/NotificationScreen/notificationscreen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -101,9 +103,33 @@ class _HomepageState extends State<Homepage> {
             ],
           ),
           const Spacer(),
-          _iconContainer(Icons.search),
+
+          Container(
+            decoration: BoxDecoration(
+              color: Colors.grey.shade100,
+              borderRadius: BorderRadius.circular(11),
+            ),
+            child: IconButton(
+              onPressed: () {
+                Get.to(Filterscreen());
+              },
+              icon: Icon(Icons.search, size: 26),
+            ),
+          ),
           const SizedBox(width: 10),
-          _iconContainer(Icons.notification_add),
+
+          Container(
+            decoration: BoxDecoration(
+              color: Colors.grey.shade100,
+              borderRadius: BorderRadius.circular(11),
+            ),
+            child: IconButton(
+              onPressed: () {
+                Get.to(Notificationscreen());
+              },
+              icon: Icon(Icons.notification_add, size: 26),
+            ),
+          ),
         ],
       ),
     );
@@ -195,16 +221,6 @@ class _HomepageState extends State<Homepage> {
           },
         ),
       ),
-    );
-  }
-
-  Widget _iconContainer(IconData icon) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.grey.shade100,
-        borderRadius: BorderRadius.circular(11),
-      ),
-      child: IconButton(onPressed: () {}, icon: Icon(icon, size: 26)),
     );
   }
 
@@ -406,6 +422,7 @@ class EventCard extends StatelessWidget {
             event.location,
             event.agendaList,
             event.eventId,
+            event.price,
           ),
         ),
         child: SizedBox(

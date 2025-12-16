@@ -3,13 +3,14 @@ import 'dart:convert';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:eventup/model/agenda.dart';
 import 'package:eventup/repository/apiservices.dart';
+import 'package:eventup/screens/EventDetailsScreen/swipe.dart';
+import 'package:eventup/screens/FavoriteScreen/favoritecontroller.dart';
 import 'package:eventup/services/authenticationservice.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:readmore/readmore.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
-// import 'package:shared_preferences/shared_preferences.dart';
 
 class Eventdetails extends StatefulWidget {
   final int id;
@@ -19,6 +20,7 @@ class Eventdetails extends StatefulWidget {
   final String date;
   final String location;
   final List<Agenda> agendaList;
+  final int price;
   const Eventdetails(
     this.description,
     this.imageurl,
@@ -26,7 +28,8 @@ class Eventdetails extends StatefulWidget {
     this.date,
     this.location,
     this.agendaList,
-    this.id, {
+    this.id,
+    this.price, {
     super.key,
   });
 
@@ -35,28 +38,25 @@ class Eventdetails extends StatefulWidget {
 }
 
 class _EventdetailsState extends State<Eventdetails> {
-  List<dynamic> eventDetails = [];
-  bool isFavorite = false;
+  final FavoriteController favoriteController = Get.put(FavoriteController());
 
-  Future<void> loadFavoriteStatus() async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    setState(() {
-      isFavorite = prefs.getBool('favorite_${widget.id}') ?? false;
-    });
-  }
-
-  Future<void> saveFavoriteStatus(bool value) async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    await prefs.setBool('favorite_${widget.id}', value);
+  bool get isFavorite {
+    return favoriteController.favoritedEventIds.contains(widget.id);
   }
 
   Future<void> sendData() async {
+    if (isFavorite) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Event is already added to favorites')),
+      );
+
+      return;
+    }
     String apiUrl = Apiservices.favoriteEvent;
 
     final pref = await SharedPreferences.getInstance();
     final id = pref.getInt('id');
     final token = await AuthenticationService.getToken();
-    print(token);
 
     try {
       final response = await http.post(
@@ -69,14 +69,18 @@ class _EventdetailsState extends State<Eventdetails> {
         body: jsonEncode({"id": widget.id, "userid": id}),
       );
 
-      print(response);
       final data = jsonDecode(response.body);
-      print(data);
 
       if ((response.statusCode == 200 || response.statusCode == 201) ||
           data['status'] == 'success') {
-        setState(() => isFavorite = true);
-        await saveFavoriteStatus(true);
+        favoriteController.favoritedEventIds.add(widget.id);
+
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Event Has been added to favorites'),
+            backgroundColor: Colors.green,
+          ),
+        );
       } else {
         final error = jsonDecode(response.body);
         Get.snackbar('Error', 'Error ${error['message']}');
@@ -92,9 +96,7 @@ class _EventdetailsState extends State<Eventdetails> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
-    loadFavoriteStatus();
   }
 
   @override
@@ -115,18 +117,26 @@ class _EventdetailsState extends State<Eventdetails> {
                 color: Colors.grey.shade50,
                 borderRadius: BorderRadius.circular(11),
               ),
-              child: IconButton(
-                onPressed: () async {
-                  if (!isFavorite) {
-                    await sendData();
-                  } else {
-                    setState(() => isFavorite = false);
-                    await saveFavoriteStatus(false);
-                  }
-                },
-                icon: Icon(
-                  isFavorite ? Icons.favorite : Icons.favorite_outline,
-                  color: isFavorite ? Colors.red : Colors.grey,
+              child: Obx(
+                () => IconButton(
+                  onPressed: () async {
+                    if (!isFavorite) {
+                      await sendData();
+                    } else {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            'To remove Event go to the favorite screen and swipe',
+                          ),
+                          backgroundColor: Colors.red,
+                        ),
+                      );
+                    }
+                  },
+                  icon: Icon(
+                    isFavorite ? Icons.favorite : Icons.favorite_outline,
+                    color: isFavorite ? Colors.red : Colors.grey,
+                  ),
                 ),
               ),
             ),
@@ -141,9 +151,7 @@ class _EventdetailsState extends State<Eventdetails> {
             mainAxisAlignment: MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Text(eventDetails[0]['name']),
               Text(
-                // 'VibeWave Concert Series:\nExperience the Rhythm',
                 widget.name,
                 style: TextStyle(
                   color: Colors.black,
@@ -188,13 +196,12 @@ class _EventdetailsState extends State<Eventdetails> {
                 widget.description,
                 trimMode: TrimMode.Line,
                 trimLines: 2,
-                // trimLength: 120, // Keeps text natural, prevents mid-word cut
                 trimCollapsedText: '\nShow More',
                 trimExpandedText: '\nShow Less',
                 style: const TextStyle(
                   color: Colors.grey,
                   fontSize: 15,
-                  height: 1.4, // better readability
+                  height: 1.4,
                 ),
                 moreStyle: const TextStyle(
                   color: Color(0xFF6656C0),
@@ -239,10 +246,6 @@ class _EventdetailsState extends State<Eventdetails> {
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-                    // Text(
-                    //   widget.date.split(" ")[1],
-                    //   style: const TextStyle(color: Colors.grey),
-                    // ),
                   ],
                 ),
               ),
@@ -278,6 +281,13 @@ class _EventdetailsState extends State<Eventdetails> {
               AgendaSection(agendaList: widget.agendaList),
             ],
           ),
+        ),
+      ),
+
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: SwipeToPayButton(widget.name, widget.imageurl, widget.price),
         ),
       ),
     );

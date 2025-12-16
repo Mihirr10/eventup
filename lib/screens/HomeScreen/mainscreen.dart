@@ -1,11 +1,9 @@
-import 'package:eventup/services/favorite_binding.dart';
 import 'package:flutter/material.dart';
 import 'package:eventup/screens/FavoriteScreen/favoritesscreen.dart';
 import 'package:eventup/screens/TicketScreen/ticketscreen.dart';
 import 'package:eventup/screens/ProfileScreen/profilescreen.dart';
 import 'package:eventup/screens/ExploreScreen/explorescreen.dart';
 import 'package:eventup/screens/HomeScreen/homepage.dart';
-import 'package:get/get.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
@@ -20,18 +18,7 @@ class _MainScreenState extends State<MainScreen> {
   final List<Widget> _pages = [
     Homepage(),
     Explorescreen(),
-
-    // FavoriteScreen(),
-    Navigator(
-      key: Get.nestedKey(1),
-      onGenerateRoute: (settings) {
-        return GetPageRoute(
-          settings: settings,
-          page: () => FavoriteScreen(),
-          binding: FavoriteBinding(),
-        );
-      },
-    ),
+    FavoriteScreen(),
     Ticketscreen(),
     Profilescreen(),
   ];

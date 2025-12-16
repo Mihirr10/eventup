@@ -45,7 +45,6 @@ class _GetstartedscreenState extends State<GetStartedScreen> {
               children: [
                 SizedBox(height: 110.h),
 
-                /// Title
                 Text(
                   'Eventup',
                   style: GoogleFonts.merriweather(
@@ -57,12 +56,23 @@ class _GetstartedscreenState extends State<GetStartedScreen> {
 
                 SizedBox(height: 80.h),
 
-                Text(
-                  "Let's Get Started",
-                  style: GoogleFonts.merriweather(
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black87,
-                    fontSize: 22.sp,
+                InkWell(
+                  onTap: () {
+                    Get.snackbar(
+                      'Hello',
+                      'This works now!',
+                      snackPosition: SnackPosition.TOP,
+                      backgroundColor: Colors.purple,
+                      colorText: Colors.white,
+                    );
+                  },
+                  child: Text(
+                    "Let's Get Started",
+                    style: GoogleFonts.merriweather(
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black87,
+                      fontSize: 22.sp,
+                    ),
                   ),
                 ),
 
@@ -79,9 +89,8 @@ class _GetstartedscreenState extends State<GetStartedScreen> {
 
                 SizedBox(height: 55.h),
 
-                /// Get Started Button
                 SizedBox(
-                  width: double.infinity,
+                  width: double.infinity.w,
                   height: 60.h,
                   child: ElevatedButton(
                     onPressed: () => Get.to(() => const Login()),
@@ -103,7 +112,6 @@ class _GetstartedscreenState extends State<GetStartedScreen> {
 
                 SizedBox(height: 30.h),
 
-                /// Divider with text
                 Row(
                   children: [
                     const Expanded(child: Divider(thickness: 1)),

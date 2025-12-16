@@ -1,6 +1,8 @@
 import 'package:eventup/screens/AuthScreen/emailcheckscreen.dart';
+import 'package:eventup/screens/HomeScreen/mainscreen.dart';
 import 'package:eventup/services/authenticationservice.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -55,36 +57,41 @@ class _LoginState extends State<Login> {
         passwordController.text.trim(),
       );
 
-      // Get.showSnackbar(
-      //   GetSnackBar(
-      //     message: 'Welcome! ${data['email'] ?? ''}',
-      //     duration: const Duration(seconds: 2),
-      //     backgroundColor: Colors.green,
-      //     snackPosition: SnackPosition.TOP,
-      //     margin: const EdgeInsets.all(12),
-      //     borderRadius: 12,
-      //     icon: const Icon(Icons.check, color: Colors.white),
-      //     isDismissible: true,
-      //   ),
-      // );
+      print(data);
+
       final pref = await SharedPreferences.getInstance();
       pref.setInt('id', data['id']);
 
-      await Future.delayed(const Duration(seconds: 2));
-      if (mounted) Get.offAllNamed('/main');
-    } catch (e) {
-      Get.showSnackbar(
-        GetSnackBar(
-          message: e.toString().replaceAll("Exception:", "").trim(),
-          duration: const Duration(seconds: 2),
-          backgroundColor: Colors.red,
-          snackPosition: SnackPosition.TOP,
-          margin: const EdgeInsets.all(12),
-          borderRadius: 12,
-          icon: const Icon(Icons.error, color: Colors.white),
-          isDismissible: true,
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: const Text(
+            'Login Successful',
+            style: TextStyle(color: Colors.white),
+          ),
+          backgroundColor: Colors.green,
         ),
       );
+
+      if (mounted) {
+        Get.offAll(MainScreen());
+      }
+    } catch (e) {
+      final errorMessage = e.toString().replaceAll("Exception:", "").trim();
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            errorMessage,
+            style: const TextStyle(color: Colors.white),
+          ),
+          backgroundColor: Colors.red,
+        ),
+      );
+
+      // Get.snackbar("Error", errorMessage);
     }
   }
 
@@ -95,11 +102,11 @@ class _LoginState extends State<Login> {
       fillColor: Colors.grey.shade100,
       prefixIconColor: Colors.grey,
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: BorderRadius.circular(15.r),
         borderSide: BorderSide.none,
       ),
       errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: BorderRadius.circular(15.r),
         borderSide: const BorderSide(color: Colors.red),
       ),
     );
@@ -118,15 +125,15 @@ class _LoginState extends State<Login> {
                   'Hello Again!',
                   style: GoogleFonts.merriweather(
                     fontWeight: FontWeight.bold,
-                    fontSize: 26,
+                    fontSize: 26.sp,
                   ),
                 ),
-                const SizedBox(height: 8),
+                SizedBox(height: 8.h),
                 Text(
                   "Welcome back, you've been missed!",
                   style: GoogleFonts.merriweather(color: Colors.grey.shade600),
                 ),
-                const SizedBox(height: 32),
+                SizedBox(height: 32.h),
                 TextFormField(
                   controller: emailController,
                   validator: _validateEmail,
@@ -136,7 +143,7 @@ class _LoginState extends State<Login> {
                   ),
                   keyboardType: TextInputType.emailAddress,
                 ),
-                const SizedBox(height: 20),
+                SizedBox(height: 20.h),
                 TextFormField(
                   controller: passwordController,
                   validator: _validatePassword,
@@ -155,7 +162,7 @@ class _LoginState extends State<Login> {
                     ),
                   ),
                 ),
-                const SizedBox(height: 10),
+                SizedBox(height: 10.h),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
@@ -171,28 +178,28 @@ class _LoginState extends State<Login> {
                     ),
                   ],
                 ),
-                const SizedBox(height: 32),
+                SizedBox(height: 32.h),
                 SizedBox(
-                  width: double.infinity,
-                  height: 55,
+                  width: double.infinity.w,
+                  height: 55.h,
                   child: ElevatedButton(
                     onPressed: login,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFF6656C0),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(12.r),
                       ),
                     ),
                     child: Text(
                       'Sign In',
                       style: GoogleFonts.merriweather(
                         color: Colors.white,
-                        fontSize: 18,
+                        fontSize: 18.sp,
                       ),
                     ),
                   ),
                 ),
-                const SizedBox(height: 30),
+                SizedBox(height: 30.h),
                 Row(
                   children: [
                     const Expanded(child: Divider(thickness: 1)),
@@ -202,14 +209,14 @@ class _LoginState extends State<Login> {
                         'Or sign in with',
                         style: GoogleFonts.merriweather(
                           color: Colors.grey.shade500,
-                          fontSize: 14,
+                          fontSize: 14.sp,
                         ),
                       ),
                     ),
                     const Expanded(child: Divider(thickness: 1)),
                   ],
                 ),
-                const SizedBox(height: 35),
+                SizedBox(height: 35.h),
                 const _SocialLoginRow(),
               ],
             ),
@@ -258,7 +265,7 @@ class _SocialIcon extends StatelessWidget {
         border: Border.all(width: 1, color: Colors.grey.shade300),
       ),
       child: CircleAvatar(
-        radius: 25,
+        radius: 25.r,
         backgroundColor: Colors.grey.shade100,
         child: ClipOval(
           child: Image.asset(

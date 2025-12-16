@@ -8,7 +8,10 @@ import 'package:http/http.dart' as http;
 class EventController extends GetxController {
   var allevents = <Event>[].obs;
   var filteredEvents = <Event>[].obs;
+  var searchedFilteredEvents = <Event>[].obs;
   var isLoading = true.obs;
+  var searchedEvents = <Event>[].obs;
+  RxString searchQuery = ''.obs;
 
   var selectedCategory = "All Categories".obs;
 
@@ -28,6 +31,7 @@ class EventController extends GetxController {
         allevents.value = eventData.map((e) => Event.fromJson(e)).toList();
 
         filteredEvents.assignAll(allevents);
+        searchedFilteredEvents.assignAll(allevents);
       } else {
         Get.snackbar('Error!', 'Server Error: ${response.statusCode}');
       }
@@ -50,6 +54,19 @@ class EventController extends GetxController {
     }
   }
 
+  void searchByName(String query) {
+    if (query.isEmpty) {
+      searchedFilteredEvents.assignAll(allevents);
+    } else {
+      searchedFilteredEvents.assignAll(
+        allevents.where(
+          (event) =>
+              event.eventName.toLowerCase().contains(query.toLowerCase()),
+        ),
+      );
+    }
+  }
+
   List<String> getAllCategories() {
     final categories = <String>{};
 
@@ -66,5 +83,9 @@ class EventController extends GetxController {
   void onInit() {
     fetchEvents();
     super.onInit();
+
+    debounce(searchQuery, (value) {
+      searchByName(value);
+    }, time: const Duration(milliseconds: 400));
   }
 }

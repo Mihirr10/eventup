@@ -12,6 +12,8 @@ class FavoriteController extends GetxController {
   var groupedFavorites = <Favorites>[].obs;
   var isLoading = true.obs;
 
+  var favoritedEventIds = <int>{}.obs;
+
   @override
   void onInit() {
     fetchFavorites();
@@ -25,7 +27,6 @@ class FavoriteController extends GetxController {
       final pref = await SharedPreferences.getInstance();
       final userId = pref.getInt('id');
       final token = await AuthenticationService.getToken();
-      print(token);
       final response = await http.get(
         Uri.parse('${Apiservices.getfavoriteEvent}?user_id=$userId'),
         headers: {"Authorization": "Bearer $token"},
@@ -36,6 +37,8 @@ class FavoriteController extends GetxController {
 
         Map<String, List<FavoriteEvent>> groupedMap = {};
 
+        favoritedEventIds.clear();
+
         for (var item in jsonResponse) {
           String date = item['created_at'].toString().split('T')[0];
           List<FavoriteEvent> events = [];
@@ -44,6 +47,8 @@ class FavoriteController extends GetxController {
             //     .map((e) => FavoriteEvent.fromJson(e, item['id']))
             //     .toList();
             events = [FavoriteEvent.fromJson(item['favorite'], item['id'])];
+            int eventId = item['favorite']['id'] as int;
+            favoritedEventIds.add(eventId);
           }
 
           if (groupedMap.containsKey(date)) {
@@ -74,43 +79,19 @@ class FavoriteController extends GetxController {
     }
   }
 
-  // Future<void> deleteFavorite(int favoriteId) async {
-  //   try {
-  //     final response = await http.get(
-  //       Uri.parse('$baseUrl/api/delete/$favoriteId'),
-  //     );
-
-  //     if (response.statusCode == 200) {
-  //       final data = jsonDecode(response.body);
-  //       if (data['status'] == true) {
-  //         _showSuccessToast('Event removed successfully');
-  //         fetchFavorites();
-  //       } else {
-  //         _showErrorToast('Failed to delete event');
-  //       }
-  //     } else {
-  //       _showErrorToast('Server Error: ${response.statusCode}');
-  //     }
-  //   } catch (e) {
-  //     _showErrorToast(e.toString());
-  //   }
-  // }
-
   Future<bool> deleteFavorite(int favoriteId) async {
+    final token = await AuthenticationService.getToken();
     try {
       final response = await http.get(
         Uri.parse('${Apiservices.delete}/$favoriteId'),
+        headers: {"Authorization": "Bearer $token"},
       );
 
-      if (response.statusCode == 200) {
-        final data = jsonDecode(response.body);
+      final data = jsonDecode(response.body);
 
-        if (data['status'] == true) {
-          await fetchFavorites(); // refresh list safely
-          return true;
-        } else {
-          return false;
-        }
+      if ((response.statusCode == 200) || data['status'] == true) {
+        await fetchFavorites();
+        return true;
       } else {
         return false;
       }
@@ -118,10 +99,6 @@ class FavoriteController extends GetxController {
       return false;
     }
   }
-
-  // void _showSuccessToast(String message) {
-  //   _showBottomSheetToast("Success", message, Colors.green);
-  // }
 
   void _showErrorToast(String message) {
     _showBottomSheetToast("Error", message, Colors.red);

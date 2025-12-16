@@ -1,8 +1,10 @@
 import 'dart:async';
+
 import 'package:eventup/screens/AuthScreen/getstaredscreen.dart';
 import 'package:eventup/screens/HomeScreen/mainscreen.dart';
 import 'package:eventup/screens/MoreScreen/onboardingscreen.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class Splashscreen extends StatefulWidget {
@@ -27,23 +29,14 @@ class _SplashscreenState extends State<Splashscreen> {
     final hasOnboarded = prefs.getBool('hasOnboarded') ?? false;
 
     if (token != null) {
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (context) => const MainScreen()),
-      );
+      Get.off(MainScreen());
       return;
     }
 
     if (hasOnboarded) {
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (_) => const GetStartedScreen()),
-      );
+      Get.off(GetStartedScreen());
     } else {
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (_) => const OnboardingScreen()),
-      );
+      Get.off(OnboardingScreen());
     }
   }
 

@@ -1,8 +1,10 @@
 import 'dart:convert';
 
 import 'package:eventup/repository/apiservices.dart';
+import 'package:eventup/screens/AuthScreen/login.dart';
 import 'package:eventup/screens/AuthScreen/verification.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:http/http.dart' as http;
@@ -56,14 +58,16 @@ class _SignupState extends State<Signup> {
         }),
       );
 
-      // final data = jsonDecode(response.body);
+      final data = jsonDecode(response.body);
       if ((response.statusCode == 200 || response.statusCode == 201)) {
         // Get.snackbar(
         //   'Sign up successfull ',
         //   'Welcome ',
         //   snackPosition: SnackPosition.BOTTOM,
         // );
-
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(data['message']), backgroundColor: Colors.red),
+        );
         // Get.showSnackbar(
         //   GetSnackBar(
         //     title: 'Sign up succesfull',
@@ -88,27 +92,30 @@ class _SignupState extends State<Signup> {
         Get.to(Verification(emailController.text.trim()));
       } else {
         final error = jsonDecode(response.body);
-
-        Get.showSnackbar(
-          GetSnackBar(
-            title: 'Error',
-            message: '${error['message']}',
-            snackPosition: SnackPosition.BOTTOM,
-            duration: Duration(seconds: 3),
-          ),
-        );
-
+        print(error);
+        // Get.showSnackbar(
+        //   GetSnackBar(
+        //     title: 'Error',
+        //     message: '${error['message']}',
+        //     snackPosition: SnackPosition.BOTTOM,
+        //     duration: Duration(seconds: 3),
+        //   ),
+        // );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('$error')));
         // Get.snackbar('Error', 'Error ${error['message']}');
         // Future.delayed(Duration(milliseconds: 200), () {
         //   Get.snackbar("Error", "${error['message']}");
         // });
       }
     } catch (e) {
-      Get.snackbar(
-        'Something went wrong',
-        '$e exception occured',
-        snackPosition: SnackPosition.BOTTOM,
-      );
+      // Get.snackbar(
+      //   'Something went wrong',
+      //   '$e exception occured',
+      //   snackPosition: SnackPosition.BOTTOM,
+      // );
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$e')));
     } finally {
       setState(() {
         _isLoading = false;
@@ -123,11 +130,11 @@ class _SignupState extends State<Signup> {
       fillColor: Colors.grey.shade100,
       prefixIconColor: Colors.grey,
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: BorderRadius.circular(15.r),
         borderSide: BorderSide.none,
       ),
       errorBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: BorderRadius.circular(15.r),
         borderSide: const BorderSide(color: Colors.red),
       ),
     );
@@ -152,7 +159,7 @@ class _SignupState extends State<Signup> {
                       color: const Color(0xFF1C1C1C),
                     ),
                   ),
-                  const SizedBox(height: 35),
+                  SizedBox(height: 35.h),
 
                   _buildTextField(
                     controller: nameController,
@@ -162,7 +169,7 @@ class _SignupState extends State<Signup> {
                         ? 'Enter your name'
                         : null,
                   ),
-                  const SizedBox(height: 20),
+                  SizedBox(height: 20.h),
 
                   _buildTextField(
                     controller: emailController,
@@ -173,7 +180,7 @@ class _SignupState extends State<Signup> {
                         ? 'Enter your email'
                         : null,
                   ),
-                  const SizedBox(height: 20),
+                  SizedBox(height: 20.h),
 
                   TextFormField(
                     controller: passwordController,
@@ -202,21 +209,21 @@ class _SignupState extends State<Signup> {
                     ),
                   ),
 
-                  const SizedBox(height: 40),
+                  SizedBox(height: 40.h),
 
                   ElevatedButton(
                     onPressed: _isLoading ? null : signup,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: const Color(0xFF6656C0),
-                      minimumSize: const Size.fromHeight(50),
+                      minimumSize: Size.fromHeight(50.h),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(12.r),
                       ),
                     ),
                     child: _isLoading
-                        ? const SizedBox(
-                            width: 25,
-                            height: 25,
+                        ? SizedBox(
+                            width: 25.w,
+                            height: 25.h,
                             child: CircularProgressIndicator(
                               strokeWidth: 2,
                               color: Colors.white,
@@ -226,19 +233,19 @@ class _SignupState extends State<Signup> {
                             'Sign Up',
                             style: GoogleFonts.merriweather(
                               color: Colors.white,
-                              fontSize: 18,
+                              fontSize: 18.sp,
                             ),
                           ),
                   ),
 
-                  const SizedBox(height: 30),
+                  SizedBox(height: 30.h),
 
                   const _DividerText(text: 'Or sign up with'),
-                  const SizedBox(height: 35),
+                  SizedBox(height: 35.h),
 
                   const _SocialLoginRow(),
 
-                  const SizedBox(height: 20),
+                  SizedBox(height: 20.h),
 
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
@@ -247,17 +254,17 @@ class _SignupState extends State<Signup> {
                         'Already have an account?',
                         style: GoogleFonts.merriweather(
                           color: Colors.black,
-                          fontSize: 15,
+                          fontSize: 15.sp,
                         ),
                       ),
                       TextButton(
-                        onPressed: () => Navigator.pushNamed(context, '/login'),
+                        onPressed: () => Get.off(Login()),
                         child: Text(
                           'Log in',
                           style: GoogleFonts.merriweather(
                             color: const Color(0xFF6656C0),
                             fontWeight: FontWeight.bold,
-                            fontSize: 15,
+                            fontSize: 15.sp,
                           ),
                         ),
                       ),
@@ -290,11 +297,11 @@ class _SignupState extends State<Signup> {
         fillColor: Colors.grey.shade100,
         prefixIconColor: Colors.grey,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(15),
+          borderRadius: BorderRadius.circular(15.r),
           borderSide: BorderSide.none,
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(15),
+          borderRadius: BorderRadius.circular(15.r),
           borderSide: const BorderSide(color: Colors.red),
         ),
       ),
@@ -362,13 +369,13 @@ class _SocialIcon extends StatelessWidget {
         border: Border.all(width: 1, color: Colors.grey.shade300),
       ),
       child: CircleAvatar(
-        radius: 25,
+        radius: 25.r,
         backgroundColor: Colors.grey.shade100,
         child: ClipOval(
           child: Image.asset(
             assetPath,
-            width: size,
-            height: size,
+            width: size.w,
+            height: size.h,
             fit: BoxFit.contain,
           ),
         ),

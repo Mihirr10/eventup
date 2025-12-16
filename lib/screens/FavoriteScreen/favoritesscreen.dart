@@ -2,6 +2,7 @@ import 'package:eventup/screens/FavoriteScreen/favoritecontroller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class FavoriteScreen extends StatefulWidget {
   const FavoriteScreen({super.key});
@@ -59,11 +60,18 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
                       ),
                     ),
                   ),
-                  ...events.map((event) {
+                  ...events.asMap().entries.map((entry) {
+                    final eventIndex = entry.key;
+                    final event = entry.value;
+
+                    final dismissibleKey = event.favoriteId != 0
+                        ? ValueKey('fav_${event.favoriteId}')
+                        : ValueKey('fav_${favoriteGroup.date}_$eventIndex');
+
                     return Padding(
                       padding: const EdgeInsets.all(8.0),
                       child: Dismissible(
-                        key: Key(event.favoriteId.toString()),
+                        key: dismissibleKey,
                         direction: DismissDirection.endToStart,
                         background: Container(
                           color: Colors.red,
@@ -71,36 +79,43 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
                           padding: const EdgeInsets.symmetric(horizontal: 20),
                           child: const Icon(Icons.delete, color: Colors.white),
                         ),
+
                         confirmDismiss: (direction) async {
-                          final bool? result = await showDialog(
+                          final bool? shouldDelete = await showDialog<bool>(
                             context: context,
-                            builder: (_) => AlertDialog(
-                              title: const Text('Confirm Delete'),
-                              content: const Text(
-                                'Are you sure you want to delete this favorite?',
-                              ),
-                              actions: [
-                                TextButton(
-                                  onPressed: () =>
-                                      Navigator.of(context).pop(false),
-                                  child: const Text('No'),
+                            barrierDismissible: false,
+                            builder: (dialogContext) {
+                              return AlertDialog(
+                                title: const Text('Confirm Delete'),
+                                content: const Text(
+                                  'Are you sure you want to delete this favorite?',
                                 ),
-                                TextButton(
-                                  onPressed: () =>
-                                      Navigator.of(context).pop(true),
-                                  child: const Text('Yes'),
-                                ),
-                              ],
-                            ),
+                                actions: [
+                                  TextButton(
+                                    onPressed: () =>
+                                        Navigator.of(dialogContext).pop(false),
+                                    child: const Text('No'),
+                                  ),
+                                  TextButton(
+                                    onPressed: () =>
+                                        Navigator.of(dialogContext).pop(true),
+                                    child: const Text('Yes'),
+                                  ),
+                                ],
+                              );
+                            },
                           );
 
-                          if (result == false || result == null) {
+                          if (shouldDelete != true) {
                             return false;
                           }
 
-                          final success = await controller.deleteFavorite(
+                          final bool success = await controller.deleteFavorite(
                             event.favoriteId,
                           );
+
+                          final pref = await SharedPreferences.getInstance();
+                          pref.setBool('favorite', false);
 
                           Get.bottomSheet(
                             Container(
@@ -164,6 +179,22 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
                                   width: 80,
                                   height: 120,
                                   fit: BoxFit.cover,
+                                  errorWidget: (ctx, url, error) => Container(
+                                    width: 80,
+                                    height: 120,
+                                    color: Colors.grey[200],
+                                    child: const Icon(
+                                      Icons.image_not_supported,
+                                    ),
+                                  ),
+                                  placeholder: (ctx, url) => Container(
+                                    width: 80,
+                                    height: 120,
+                                    alignment: Alignment.center,
+                                    child: const CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                    ),
+                                  ),
                                 ),
                               ),
                               const SizedBox(width: 10),

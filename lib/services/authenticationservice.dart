@@ -102,37 +102,21 @@ class AuthenticationService {
 
     final Map<String, dynamic> data = jsonDecode(response.body);
 
-    if (response.statusCode >= 200 &&
-        response.statusCode < 300 &&
-        data.containsKey('token')) {
+    print(data);
+
+    if (response.statusCode >= 400 || data['status'] == false) {
+      throw Exception(data['message'] ?? "Login failed");
+    }
+
+    if ((data.containsKey('token') || response.statusCode == 200) ||
+        data['status'] == true) {
       await _saveToken(data['token']);
       final prefs = await SharedPreferences.getInstance();
-      // await prefs.setString('username', data['data']['name'] ?? '');
       await prefs.setString('name', data['name'] ?? '');
-      await prefs.setString('email', data['data'] ?? '');
+      await prefs.setString('email', data['email'] ?? '');
     }
 
     return data;
-    // final Map<String, dynamic> body = jsonDecode(response.body);
-
-    // if (response.statusCode < 200 || response.statusCode >= 300) {
-    //   throw Exception(body['message'] ?? "Login failed");
-    // }
-
-    // // Extract token
-    // if (!body.containsKey('token')) {
-    //   throw Exception("Token missing in response");
-    // }
-
-    // await _saveToken(body['token']);
-
-    // // Save user data safely
-    // final prefs = await SharedPreferences.getInstance();
-    // final user = body['user'] ?? body['data'] ?? {};
-    // await prefs.setString('name', user['name']?.toString() ?? '');
-    // await prefs.setString('email', user['email']?.toString() ?? '');
-
-    // return body;
   }
 
   Future<bool> logout() async {
