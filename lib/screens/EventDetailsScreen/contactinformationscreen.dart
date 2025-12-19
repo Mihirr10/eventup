@@ -10,10 +10,16 @@ class Contactinformationscreen extends StatefulWidget {
   final String eventname;
   final String imageurl;
   final int price;
+  final String ticketCategoryName;
+  final int totalticket;
+  final String date;
   const Contactinformationscreen(
     this.eventname,
     this.imageurl,
-    this.price, {
+    this.price,
+    this.ticketCategoryName,
+    this.totalticket,
+    this.date, {
     super.key,
   });
 
@@ -196,6 +202,9 @@ class _ContactinformationscreenState extends State<Contactinformationscreen> {
                     widget.eventname,
                     widget.imageurl,
                     widget.price,
+                    widget.ticketCategoryName,
+                    widget.totalticket,
+                    widget.date,
                   ),
                 );
               },

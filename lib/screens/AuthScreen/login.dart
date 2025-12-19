@@ -180,7 +180,7 @@ class _LoginState extends State<Login> {
                 ),
                 SizedBox(height: 32.h),
                 SizedBox(
-                  width: double.infinity.w,
+                  width: double.infinity,
                   height: 55.h,
                   child: ElevatedButton(
                     onPressed: login,

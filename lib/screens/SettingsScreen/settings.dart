@@ -1,5 +1,7 @@
+import 'package:eventup/screens/AuthScreen/getstaredscreen.dart';
 import 'package:eventup/services/authenticationservice.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 class Settings extends StatefulWidget {
   const Settings({super.key});
@@ -24,11 +26,13 @@ class _SettingsState extends State<Settings> {
       isSigningOut = false;
     });
 
-    Navigator.pushNamedAndRemoveUntil(
-      context,
-      '/getstartedscreen',
-      (route) => false,
-    );
+    // Navigator.pushNamedAndRemoveUntil(
+    //   context,
+    //   '/getstartedscreen',
+    //   (route) => false,
+    // );
+
+    Get.offAll(() => const GetStartedScreen());
   }
 
   @override
@@ -41,6 +45,7 @@ class _SettingsState extends State<Settings> {
             title: const Text('Settings'),
             centerTitle: true,
             backgroundColor: Colors.white,
+            scrolledUnderElevation: 0,
           ),
 
           body: ListView(

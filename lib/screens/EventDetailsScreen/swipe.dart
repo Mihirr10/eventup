@@ -6,10 +6,12 @@ class SwipeToPayButton extends StatefulWidget {
   final String eventname;
   final String imageurl;
   final int price;
+  final String date;
   const SwipeToPayButton(
     this.eventname,
     this.imageurl,
-    this.price, {
+    this.price,
+    this.date, {
     super.key,
   });
 
@@ -45,6 +47,7 @@ class _SwipeToPayButtonState extends State<SwipeToPayButton> {
                   widget.eventname,
                   widget.imageurl,
                   widget.price,
+                  widget.date,
                 ),
               );
             }

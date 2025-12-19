@@ -1,6 +1,6 @@
 class Apiservices {
-  static const String imageurl = 'http://10.240.62.61:8000';
-  static const String baseURL = 'http://10.240.62.61:8000/api/';
+  static const String imageurl = 'http://192.168.31.217:8000';
+  static const String baseURL = 'http://192.168.31.217:8000/api/';
   static const String login = '${baseURL}user-login';
   static const String signup = '${baseURL}user-register';
   static const String logout = '${baseURL}logout';

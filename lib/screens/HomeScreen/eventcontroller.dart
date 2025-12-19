@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:eventup/model/event.dart';
 import 'package:eventup/repository/apiservices.dart';
 import 'package:eventup/services/authenticationservice.dart';
+// import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 
@@ -33,10 +34,12 @@ class EventController extends GetxController {
         filteredEvents.assignAll(allevents);
         searchedFilteredEvents.assignAll(allevents);
       } else {
-        Get.snackbar('Error!', 'Server Error: ${response.statusCode}');
+        // Get.snackbar('Error!', 'Server Error: ${response.statusCode}');
+        throw Exception('Error ${response.statusCode}');
       }
     } catch (e) {
-      Get.snackbar('Error', e.toString());
+      // Get.snackbar('Error', e.toString());
+      throw Exception('Error $e');
     } finally {
       isLoading.value = false;
     }

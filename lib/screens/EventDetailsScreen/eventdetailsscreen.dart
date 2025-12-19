@@ -287,7 +287,12 @@ class _EventdetailsState extends State<Eventdetails> {
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16),
-          child: SwipeToPayButton(widget.name, widget.imageurl, widget.price),
+          child: SwipeToPayButton(
+            widget.name,
+            widget.imageurl,
+            widget.price,
+            widget.date,
+          ),
         ),
       ),
     );

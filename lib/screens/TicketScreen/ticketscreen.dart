@@ -1,3 +1,4 @@
+import 'package:eventup/screens/TicketScreen/qr.dart';
 import 'package:flutter/material.dart';
 
 class Ticketscreen extends StatefulWidget {
@@ -17,7 +18,15 @@ class _TicketscreenState extends State<Ticketscreen> {
         centerTitle: true,
         backgroundColor: Colors.white,
       ),
-      body: Center(child: Text('Welcome to ticket screen')),
+      body: ElevatedButton(
+        onPressed: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => const TicketQRScreen()),
+          );
+        },
+        child: Text("Navigate to Qr code"),
+      ),
     );
   }
 }

@@ -1,3 +1,4 @@
+import 'package:eventup/main.dart';
 import 'package:eventup/screens/AuthScreen/login.dart';
 import 'package:eventup/screens/AuthScreen/signup.dart';
 import 'package:flutter/material.dart';
@@ -58,14 +59,28 @@ class _GetstartedscreenState extends State<GetStartedScreen> {
 
                 InkWell(
                   onTap: () {
-                    Get.snackbar(
-                      'Hello',
-                      'This works now!',
-                      snackPosition: SnackPosition.TOP,
-                      backgroundColor: Colors.purple,
-                      colorText: Colors.white,
+                    rootScaffoldMessengerKey.currentState?.showSnackBar(
+                      SnackBar(
+                        content: Row(
+                          children: const [
+                            Icon(Icons.check_circle, color: Colors.white),
+                            SizedBox(width: 8),
+                            Text("This works now!"),
+                          ],
+                        ),
+                        behavior: SnackBarBehavior.floating,
+                        margin: EdgeInsets.fromLTRB(
+                          16,
+                          0,
+                          16,
+                          80,
+                        ), // 👈 above bottom nav
+                        backgroundColor: const Color(0xFF6656C0),
+                        duration: const Duration(seconds: 2),
+                      ),
                     );
                   },
+
                   child: Text(
                     "Let's Get Started",
                     style: GoogleFonts.merriweather(
@@ -90,7 +105,7 @@ class _GetstartedscreenState extends State<GetStartedScreen> {
                 SizedBox(height: 55.h),
 
                 SizedBox(
-                  width: double.infinity.w,
+                  width: double.infinity,
                   height: 60.h,
                   child: ElevatedButton(
                     onPressed: () => Get.to(() => const Login()),

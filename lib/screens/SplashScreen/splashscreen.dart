@@ -24,19 +24,20 @@ class _SplashscreenState extends State<Splashscreen> {
   Future<void> _navigateAfterDelay() async {
     await Future.delayed(const Duration(seconds: 3));
 
+    if (!mounted) return;
     final prefs = await SharedPreferences.getInstance();
     final token = prefs.getString('token');
     final hasOnboarded = prefs.getBool('hasOnboarded') ?? false;
 
     if (token != null) {
-      Get.off(MainScreen());
+      Get.offAll(MainScreen());
       return;
     }
 
     if (hasOnboarded) {
-      Get.off(GetStartedScreen());
+      Get.offAll(GetStartedScreen());
     } else {
-      Get.off(OnboardingScreen());
+      Get.offAll(OnboardingScreen());
     }
   }
 

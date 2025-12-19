@@ -42,7 +42,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
     if (!mounted) return;
 
-    Get.off(GetStartedScreen());
+    Get.offAll(GetStartedScreen());
   }
 
   void _goToNextPage() {

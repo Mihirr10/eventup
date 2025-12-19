@@ -8,11 +8,13 @@ class Paymentgatewayscreen extends StatefulWidget {
   final String eventname;
   final String imageurl;
   final int price;
+  final String date;
 
   const Paymentgatewayscreen(
     this.eventname,
     this.imageurl,
-    this.price, {
+    this.price,
+    this.date, {
     super.key,
   });
 
@@ -22,6 +24,8 @@ class Paymentgatewayscreen extends StatefulWidget {
 
 class _PaymentgatewayscreenState extends State<Paymentgatewayscreen> {
   final controller = Get.put(Countercontroller());
+  final String regularPrice = 'Regular Price';
+  final String premiumPrice = 'Premium Price';
 
   int getTotalPrice() {
     if (controller.isPremiumSelected.value) {
@@ -48,7 +52,7 @@ class _PaymentgatewayscreenState extends State<Paymentgatewayscreen> {
           children: [
             Obx(
               () => _ticketCard(
-                title: 'Premium Price',
+                title: premiumPrice,
                 selected: controller.isPremiumSelected.value,
                 onTap: controller.selectPremium,
                 count: controller.premiumPriceTicket.value,
@@ -65,7 +69,7 @@ class _PaymentgatewayscreenState extends State<Paymentgatewayscreen> {
 
             Obx(
               () => _ticketCard(
-                title: 'Regular Price',
+                title: regularPrice,
                 selected: controller.isRegularSelected.value,
                 onTap: controller.selectRegular,
                 count: controller.regularPriceTicket.value,
@@ -112,6 +116,9 @@ class _PaymentgatewayscreenState extends State<Paymentgatewayscreen> {
                             widget.eventname,
                             widget.imageurl,
                             getTotalPrice(),
+                            controller.selectedTicketTitle.value,
+                            controller.totalTicket.value,
+                            widget.date,
                           ),
                         );
                       }
@@ -143,9 +150,7 @@ class _PaymentgatewayscreenState extends State<Paymentgatewayscreen> {
         onTap: onTap,
         child: Container(
           decoration: BoxDecoration(
-            color: selected
-                ? Colors.deepPurple.withOpacity(0.05)
-                : Colors.white,
+            color: selected ? Colors.deepPurple.withAlpha(1) : Colors.white,
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
               color: selected ? const Color(0xFF6656C0) : Colors.transparent,
