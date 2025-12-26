@@ -4,5 +4,5 @@ class CategoryItem {
   final String name;
   final IconData? icon;
 
-  CategoryItem({required this.name, this.icon});
+  CategoryItem({required this.name, this.icon, required items});
 }

@@ -1,4 +1,4 @@
-import 'package:eventup/repository/apiservices.dart';
+import 'package:eventup/services/apiservices.dart';
 
 class Agenda {
   final int id;

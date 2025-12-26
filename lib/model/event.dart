@@ -1,5 +1,5 @@
 import 'package:eventup/model/agenda.dart';
-import 'package:eventup/repository/apiservices.dart';
+import 'package:eventup/services/apiservices.dart';
 
 class Event {
   final int eventId;
@@ -40,7 +40,7 @@ class Event {
       image: json['image'] ?? '',
       price: json['price'],
       date: json['date'],
-      category: json['categorie'],
+      category: json['category'],
       description: json['description'],
       agendaList: extractedAgenda,
     );

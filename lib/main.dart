@@ -1,10 +1,8 @@
-import 'package:eventup/screens/SplashScreen/splashscreen.dart';
+import 'package:eventup/screens/SplashScreen/splash_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-final GlobalKey<ScaffoldMessengerState> rootScaffoldMessengerKey =
-    GlobalKey<ScaffoldMessengerState>();
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -18,12 +16,13 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return ScreenUtilInit(
       designSize: const Size(390, 844),
+      splitScreenMode: true,
+      ensureScreenSize: true,
       builder: (context, child) {
         return GetMaterialApp(
-          scaffoldMessengerKey: rootScaffoldMessengerKey,
           debugShowCheckedModeBanner: false,
           title: 'EventUp',
-          home: const Splashscreen(),
+          home: const SplashScreen(),
         );
       },
     );

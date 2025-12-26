@@ -1,53 +1,36 @@
 import 'package:flutter/material.dart';
 
-class CategoryChip extends StatelessWidget {
-  final String name;
-  final IconData? icon;
+class CategoryChipEvent extends StatelessWidget {
+  final String title;
   final bool isSelected;
   final VoidCallback onTap;
 
-  const CategoryChip({
-    required this.name,
-    this.icon,
+  const CategoryChipEvent({
+    super.key,
+    required this.title,
     required this.isSelected,
     required this.onTap,
-    super.key,
   });
 
   @override
   Widget build(BuildContext context) {
-    final Color selectedColor = const Color.fromARGB(255, 124, 75, 214);
-
     return GestureDetector(
       onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 4.0),
-        child: Container(
-          decoration: BoxDecoration(
-            color: isSelected ? selectedColor : Colors.grey.shade200,
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-            child: Row(
-              children: [
-                if (icon != null) ...[
-                  Icon(
-                    icon,
-                    size: 18,
-                    color: isSelected ? Colors.white : Colors.black,
-                  ),
-                  const SizedBox(width: 6),
-                ],
-                Text(
-                  name,
-                  style: TextStyle(
-                    color: isSelected ? Colors.white : Colors.black,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ],
-            ),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 140),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        decoration: BoxDecoration(
+          color: isSelected ? const Color(0xFF6656C0) : Colors.white,
+          borderRadius: BorderRadius.circular(11),
+          boxShadow: [
+            BoxShadow(color: Colors.black12.withAlpha(6), blurRadius: 6),
+          ],
+        ),
+        child: Text(
+          title,
+          style: TextStyle(
+            color: isSelected ? Colors.white : Colors.grey.shade800,
+            fontWeight: FontWeight.w500,
           ),
         ),
       ),

@@ -1,4 +1,5 @@
-import 'package:eventup/repository/apiservices.dart';
+import 'package:eventup/model/agenda.dart';
+import 'package:eventup/services/apiservices.dart';
 
 class FavoriteEvent {
   final int id;
@@ -8,7 +9,8 @@ class FavoriteEvent {
   final String image;
   final int price;
   final String date;
-
+  final String description;
+  final List<Agenda> agendaList;
   FavoriteEvent({
     required this.id,
     required this.favoriteId,
@@ -17,9 +19,19 @@ class FavoriteEvent {
     required this.location,
     required this.price,
     required this.date,
+    required this.description,
+    required this.agendaList,
   });
 
   factory FavoriteEvent.fromJson(Map<String, dynamic> json, int favoriteId) {
+    List<Agenda> extractedAgenda = [];
+
+    if (json['agenda'] != null) {
+      extractedAgenda = (json['agenda'] as List)
+          .map((item) => Agenda.fromJson(item))
+          .toList();
+    }
+
     return FavoriteEvent(
       id: json['id'],
       favoriteId: favoriteId,
@@ -28,6 +40,8 @@ class FavoriteEvent {
       location: json['location'] ?? 'Unknown',
       date: json['date'],
       price: json['price'] ?? 0,
+      description: json['description'],
+      agendaList: extractedAgenda,
     );
   }
 
